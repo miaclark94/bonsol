@@ -3,7 +3,6 @@ use gjson::Kind;
 use risc0_zkvm::{guest::{env, sha::Impl},sha::{Digest, Sha256}};
 
 fn main() {
-    // The Bonsol Host will send your inputs packed in a Vec<u8> 
     let mut public1 = Vec::new();
     env::read_slice(&mut public1);
     let publici1 = String::from_utf8(public1).unwrap();
@@ -18,7 +17,6 @@ fn main() {
             res = 1;
         }
     }
-    println!("input 1 {}", publici1);
     let digest = Impl::hash_bytes(
         &[
             publici1.as_bytes(),
